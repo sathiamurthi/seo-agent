@@ -205,13 +205,27 @@ function generate100PlusMockLinks(keyword: string): ScrapedLink[] {
   for (let i = 0; i < 112; i++) {
     const jobTitle = JOB_TITLES[i % JOB_TITLES.length];
     const city = CITIES[Math.floor(Math.random() * CITIES.length)];
-    const employer = EMPLOYERS[Math.floor(Math.random() * EMPLOYERS.length)];
+    const baseEmployer = EMPLOYERS[Math.floor(Math.random() * EMPLOYERS.length)];
     const id = 100000 + i;
     
-    // Customize title based on search keyword
-    const finalJobTitle = jobTitle.toLowerCase().includes(cleanKeyword.toLowerCase())
-      ? jobTitle
-      : `${jobTitle} (${kwdTitle} Spec)`;
+    let finalJobTitle = jobTitle;
+    let finalEmployer = baseEmployer;
+
+    // Distribute keyword weave patterns naturally
+    const containsKeyword = jobTitle.toLowerCase().includes(cleanKeyword.toLowerCase());
+    if (!containsKeyword && cleanKeyword.length > 1) {
+      const pattern = i % 5;
+      if (pattern === 0) {
+        finalJobTitle = `${jobTitle} - ${kwdTitle} Division`;
+      } else if (pattern === 1) {
+        finalJobTitle = `${jobTitle} (${kwdTitle} Experience)`;
+      } else if (pattern === 2) {
+        finalEmployer = `${kwdTitle} Aviation Group`;
+      } else if (pattern === 3) {
+        finalEmployer = `${kwdTitle} Aerospace Systems`;
+      }
+      // pattern 4: leave title/employer clean, keyword will be in description
+    }
 
     const urlKebab = finalJobTitle.replace(/[^a-zA-Z0-9]/g, '-').replace(/-+/g, '-').toLowerCase();
     const cityKebab = city.replace(/[^a-zA-Z0-9]/g, '-').replace(/-+/g, '-').toLowerCase();
@@ -222,12 +236,12 @@ function generate100PlusMockLinks(keyword: string): ScrapedLink[] {
     const missingH1 = i % 15 === 0;
     const shortMeta = i % 12 === 0;
     const slowSpeed = i % 8 === 0;
-    const missingSchema = i % 10 === 0; // Simulated missing schema
+    const missingSchema = i % 10 === 0;
     
-    const title = `${finalJobTitle} Aviation Job in ${city} at ${employer} | JSfirm`;
+    const title = `${finalJobTitle} Aviation Job in ${city} at ${finalEmployer} | JSfirm`;
     const metaDescription = shortMeta 
-      ? `Aviation jobs for ${finalJobTitle}.` // Too short
-      : `Apply for ${finalJobTitle} job openings at ${employer} in ${city}. Seek high-paying job opportunities, post resumes, and apply on JSfirm.com.`;
+      ? `Aviation jobs for ${finalJobTitle} targeting ${cleanKeyword}.` 
+      : `Apply for ${finalJobTitle} job openings at ${finalEmployer} in ${city}. Seek high-paying job opportunities and apply on JSfirm.com. Specializing in ${cleanKeyword} technical compliance workflows.`;
       
     const h1Tag = missingH1 ? '' : `${finalJobTitle} Openings in ${city}`;
     
