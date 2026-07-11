@@ -1,90 +1,195 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
-body {
-  font-family: 'Outfit', sans-serif;
-  background-color: #020617; /* slate-950 */
-  color: #f1f5f9; /* slate-100 */
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f7faf8; /* Light off-white with touch of green */
+    color: #0c1a30; /* Dark slate navy */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: -0.01em;
+  }
 }
 
-/* Glassmorphism Styles */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+/* Custom visual utilities representing the premium light theme card styles */
+.brand-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 }
+
+.brand-button {
+  background-color: #00733b; /* Forest Green */
+  color: #ffffff;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand-button:hover {
+  background-color: #005d2f;
+  box-shadow: 0 4px 12px rgba(0, 115, 59, 0.15);
+}
+
+.brand-badge {
+  border: 1.5px solid #00733b;
+  color: #00733b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.font-header {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ========================================================================= */
+/* CSS FORCE OVERRIDES TO INJECT THE LIGHT THEME SYSTEM INTO THE DASHBOARD   */
+/* ========================================================================= */
 
 .glass-card {
-  background: rgba(30, 41, 59, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03) !important;
+  color: #0f172a !important;
+  border-radius: 1rem !important;
+}
+
+.glass-panel {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.bg-slate-950, .bg-slate-950\/60, .bg-slate-950\/50, .bg-slate-950\/30, .bg-slate-950\/20 {
+  background-color: #f7faf8 !important; /* Soft off-white */
+  border-color: #e2e8f0 !important;
+}
+
+.bg-slate-900, .bg-slate-900\/30, .bg-slate-900\/40, .bg-slate-900\/20, .bg-slate-900\/60 {
+  background-color: #f0f4f2 !important; /* Soft light grey-green */
+  border-color: #e2e8f0 !important;
+}
+
+.border-slate-800, .border-slate-900, .border-slate-850, .border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Text elements */
+.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-50 {
+  color: #0f172a !important; /* Dark text */
+}
+
+.text-slate-400, .text-slate-500, .text-slate-600 {
+  color: #556987 !important; /* Muted corporate blue-grey */
+}
+
+/* Accent Green highlights replacing blue/teal */
+.text-teal-400, .text-teal-500, .text-cyan-400 {
+  color: #00733b !important; /* Primary forest green */
+}
+
+.stroke-teal-400, .stroke-cyan-400 {
+  stroke: #00733b !important;
+}
+
+.stroke-slate-900 {
+  stroke: #e2e8f0 !important; /* Light grid tracks */
+}
+
+/* Accent badges & tabs */
+.bg-teal-500\/10, .bg-teal-500\/20, .bg-teal-400\/20, .bg-cyan-500\/10, .bg-teal-400\/10 {
+  background-color: #e6f2ec !important; /* Emerald soft fill */
+  color: #00733b !important;
+  border-color: rgba(0, 115, 59, 0.15) !important;
+}
+
+.bg-gradient-teal-cyan, .bg-teal-500, .bg-cyan-500 {
+  background: #00733b !important; /* Forest green buttons */
+  color: #ffffff !important;
+}
+
+.bg-gradient-teal-cyan:hover {
+  background: #005d2f !important;
+}
+
+/* Input boxes overrides */
+input[type="text"], input[type="email"], input[type="password"] {
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 0.75rem !important;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+  border-color: #00733b !important;
+  box-shadow: 0 0 0 1px #00733b !important;
 }
 
 .glass-input {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f1f5f9;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
 }
 
-.glass-input:focus {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(45, 212, 191, 0.5); /* Teal-400 */
-  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.15);
-  outline: none;
+/* Main containers overrides */
+aside.bg-slate-950 {
+  background-color: #ffffff !important;
+  border-right: 1.5px solid #e2e8f0 !important;
 }
 
-/* Custom Scrollbar */
+main.bg-slate-950 {
+  background-color: #f7faf8 !important;
+}
+
+header.border-b {
+  background-color: #ffffff !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+}
+
+/* Hover effects overrides */
+.hover\:bg-slate-900\/20:hover, .hover\:bg-slate-900\/25:hover, .hover\:bg-slate-900\/30:hover, .hover\:bg-slate-900\/60:hover {
+  background-color: #e6f2ec !important;
+  color: #00733b !important;
+}
+
+.hover\:text-teal-400:hover, .hover\:text-slate-300:hover {
+  color: #00733b !important;
+}
+
+.bg-slate-800 {
+  background-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+/* Tab selectors overrides */
+.bg-slate-950.p-1.rounded-xl.border {
+  background-color: #edf2ee !important; /* Soft green-grey tab background */
+  border-color: #cbd5e1 !important;
+}
+
+button.bg-slate-900.text-teal-400 {
+  background-color: #ffffff !important;
+  color: #00733b !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Scrollbar tweaks */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
+  background: #cbd5e1;
+  border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.3);
-}
-
-/* Gradients */
-.bg-gradient-teal-cyan {
-  background: linear-gradient(135deg, #2dd4bf 0%, #06b6d4 100%);
-}
-
-.bg-gradient-glass-border {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
-}
-
-/* Animated Glow */
-.glow-effect {
-  position: relative;
-}
-
-.glow-effect::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(90deg, #2dd4bf, #06b6d4, #3b82f6);
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.glow-effect:hover::after {
-  opacity: 0.3;
+  background: #94a3b8;
 }
